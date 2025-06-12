@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remodeling Estimation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Remodeling Estimation Tool</h1>
+            <p>Professional cost estimation for your remodeling projects</p>
+        </header>
+
+        <main>
+            <div class="project-info">
+                <h2>Project Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" placeholder="Enter project name">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-type">Project Type</label>
+                        <select id="project-type">
+                            <option value="">Select project type</option>
+                            <option value="kitchen">Kitchen Remodel</option>
+                            <option value="bathroom">Bathroom Remodel</option>
+                            <option value="basement">Basement Finishing</option>
+                            <option value="whole-house">Whole House Renovation</option>
+                            <option value="addition">Home Addition</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="square-footage">Square Footage</label>
+                        <input type="number" id="square-footage" placeholder="Enter square footage">
+                    </div>
+                    <div class="form-group">
+                        <label for="timeline">Timeline (weeks)</label>
+                        <input type="number" id="timeline" placeholder="Estimated weeks">
+                    </div>
+                </div>
+                
+                <!-- CLIENT INFORMATION SECTION -->
+                <div class="client-info-section" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <h3 style="margin-bottom: 15px; color: #2c3e50;">Client Information (for Advanced Workflow)</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-name">Client Name</label>
+                            <input type="text" id="client-name" placeholder="Client full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-email">Client Email</label>
+                            <input type="email" id="client-email" placeholder="client@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-phone">Client Phone</label>
+                            <input type="tel" id="client-phone" placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="project-address">Project Address</label>
+                            <input type="text" id="project-address" placeholder="123 Main St, City, State">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cost-sections">
+                <div class="cost-section">
+                    <h3>Materials</h3>
+                    <div class="cost-items" id="materials-section">
+                        <div class="cost-item">
+                            <input type="text" placeholder="Material description" class="item-description">
+                            <input type="number" placeholder="Quantity" class="item-quantity">
+                            <input type="number" placeholder="Unit price" class="item-price" step="0.01">
+                            <span class="item-total">$0.00</span>
+                            <button class="remove-item" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button class="add-item" onclick="addItem('materials-section')">Add Material</button>
+                    <div class="section-total">
+                        <strong>Materials Total: <span id="materials-total">$0.00</span></strong>
+                    </div>
+                </div>
+
+                <div class="cost-section">
+                    <h3>Labor</h3>
+                    <div class="cost-items" id="labor-section">
+                        <div class="cost-item">
+                            <input type="text" placeholder="Labor task" class="item-description">
+                            <input type="number" placeholder="Hours" class="item-quantity">
+                            <input type="number" placeholder="Rate per hour" class="item-price" step="0.01">
+                            <span class="item-total">$0.00</span>
+                            <button class="remove-item" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button class="add-item" onclick="addItem('labor-section')">Add Labor Item</button>
+                    <div class="section-total">
+                        <strong>Labor Total: <span id="labor-total">$0.00</span></strong>
+                    </div>
+                </div>
+
+                <div class="cost-section">
+                    <h3>Equipment & Tools</h3>
+                    <div class="cost-items" id="equipment-section">
+                        <div class="cost-item">
+                            <input type="text" placeholder="Equipment description" class="item-description">
+                            <input type="number" placeholder="Days" class="item-quantity">
+                            <input type="number" placeholder="Daily rate" class="item-price" step="0.01">
+                            <span class="item-total">$0.00</span>
+                            <button class="remove-item" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button class="add-item" onclick="addItem('equipment-section')">Add Equipment</button>
+                    <div class="section-total">
+                        <strong>Equipment Total: <span id="equipment-total">$0.00</span></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indirect-costs">
+                <h3>Indirect Costs</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="permits">Permits & Inspections</label>
+                        <input type="number" id="permits" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="insurance">Insurance</label>
+                        <input type="number" id="insurance" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="utilities">Utilities</label>
+                        <input type="number" id="utilities" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin">Administrative</label>
+                        <input type="number" id="admin" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="markup-section">
+                <h3>Overhead & Profit</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="overhead">Overhead (%)</label>
+                        <input type="number" id="overhead" value="10" min="0" max="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="profit">Profit (%)</label>
+                        <input type="number" id="profit" value="10" min="0" max="50">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contingency">Contingency (%)</label>
+                        <input type="number" id="contingency" value="15" min="0" max="30">
+                    </div>
+                </div>
+            </div>
+
+            <div class="totals-section">
+                <div class="total-line">
+                    <span>Subtotal (Direct + Indirect):</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="total-line">
+                    <span>Overhead:</span>
+                    <span id="overhead-amount">$0.00</span>
+                </div>
+                <div class="total-line">
+                    <span>Profit:</span>
+                    <span id="profit-amount">$0.00</span>
+                </div>
+                <div class="total-line">
+                    <span>Contingency:</span>
+                    <span id="contingency-amount">$0.00</span>
+                </div>
+                <div class="total-line final-total">
+                    <span>Total Project Cost:</span>
+                    <span id="final-total">$0.00</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn primary" onclick="generateEstimate()">Generate Estimate</button>
+                <button class="btn secondary" onclick="saveProject()">Save Project</button>
+                <button class="btn secondary" onclick="loadSavedTemplate()">Load Template</button>
+                
+                <!-- ADVANCED N8N WORKFLOW BUTTON -->
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <h3 style="margin-bottom: 15px; color: #2c3e50; text-align: center;">🚀 Advanced AI-Powered Estimation</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 15px; font-size: 14px;">
+                        Trigger comprehensive workflow with historical data analysis, real-time pricing, and automatic client communication
+                    </p>
+                    <button class="btn advanced" onclick="triggerAdvancedWorkflow()" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 18px; padding: 18px 30px;">
+                        🤖 Generate Advanced Estimate with n8n
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
