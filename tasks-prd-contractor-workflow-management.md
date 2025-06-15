@@ -4,7 +4,7 @@ Generated from: `prd-contractor-workflow-management.md`
 
 ## Relevant Files
 
-- `app.py` - Main Flask application file, contains existing models and routes that need extension
+- `app.py` - Main Flask application file, contains existing models and routes that need extension ✅ UPDATED: Added 5 new models + relationships (Project↔Photos/Documents/Tasks/Schedules, CrewMember↔Tasks/Schedules, Task↔Schedules)
 - `requirements-backend.txt` - Backend dependencies, may need additional packages for file handling
 - `index.html` - Main frontend template, needs new sections for dashboard and management features
 - `script.js` - Frontend JavaScript logic, requires significant extensions for new functionality
@@ -37,8 +37,8 @@ Generated from: `prd-contractor-workflow-management.md`
 ## Tasks
 
 - [ ] 1.0 **Database Schema & Backend Extensions**
-  - [ ] 1.1 Create new database models for analytics data (Photo, Document, CrewMember, Task, Schedule)
-  - [ ] 1.2 Add foreign key relationships between existing Project model and new models
+  - [x] 1.1 Create new database models for analytics data (Photo, Document, CrewMember, Task, Schedule)
+  - [x] 1.2 Add foreign key relationships between existing Project model and new models
   - [ ] 1.3 Create database migration scripts to upgrade existing database schema
   - [ ] 1.4 Add new API endpoints to app.py for analytics, media, and crew management
   - [ ] 1.5 Implement file upload handling with AWS S3 integration
