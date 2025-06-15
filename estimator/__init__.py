@@ -2,23 +2,55 @@ from flask import Flask, render_template_string
 from flask_cors import CORS
 from .models import db, Material
 from .routes import materials_bp, projects_bp, n8n_bp, analytics_bp
+import os
 
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(__name__, 
+                static_folder='../frontend/dist',
+                static_url_path='')
+    
+    # Configuration
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///remodeling_estimates.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    CORS(app)
+    
+    # Enable CORS for development
+    CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "http://localhost:5174"]}})
+    
+    # Initialize extensions
     db.init_app(app)
-
-    app.register_blueprint(materials_bp, url_prefix='/api/materials')
-    app.register_blueprint(projects_bp, url_prefix='/api/projects')
+    
+    # Register blueprints
+    app.register_blueprint(projects_bp, url_prefix='/api')
+    app.register_blueprint(materials_bp, url_prefix='/api')
     app.register_blueprint(n8n_bp, url_prefix='/api/n8n')
-    app.register_blueprint(analytics_bp, url_prefix='/api')
-
+    app.register_blueprint(analytics_bp, url_prefix='/api/analytics')
+    
+    # Serve React app
     @app.route('/')
-    def index():
-        return render_template_string(open('index.html').read())
+    @app.route('/<path:path>')
+    def serve_react_app(path=''):
+        # In production, serve the built React app
+        if os.path.exists(os.path.join(app.static_folder, 'index.html')):
+            return app.send_static_file('index.html')
+        # In development, show a message
+        return '''
+        <div style="text-align: center; padding: 50px; font-family: Arial;">
+            <h1>React Frontend Not Built</h1>
+            <p>To build the React frontend, run:</p>
+            <pre style="background: #f0f0f0; padding: 10px; display: inline-block;">
+cd frontend
+npm install
+npm run build
+            </pre>
+            <p>For development, run the React dev server:</p>
+            <pre style="background: #f0f0f0; padding: 10px; display: inline-block;">
+cd frontend
+npm install
+npm run dev
+            </pre>
+        </div>
+        '''
 
     @app.route('/styles.css')
     def styles():

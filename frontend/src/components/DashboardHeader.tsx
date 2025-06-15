@@ -1,0 +1,24 @@
+
+import { CalendarCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const DashboardHeader = () => (
+  <header className="w-full flex items-center justify-between shadow-sm bg-background px-8 py-4 mb-4 sticky top-0 z-10">
+    <div className="flex items-center gap-2">
+      <CalendarCheck size={32} className="text-primary" />
+      <span className="font-bold text-2xl tracking-tight text-primary leading-none select-none">Contractor Workflow</span>
+      <span className="ml-4 hidden md:inline-flex text-muted-foreground">AI Analytics Dashboard</span>
+    </div>
+    <div className="flex items-center gap-2">
+      <Button variant="outline">Export Report</Button>
+      <Button variant="default">New Project</Button>
+      <img
+        src="https://ui-avatars.com/api/?name=Jane+Doe"
+        alt="User"
+        className="w-9 h-9 rounded-full ring-2 ring-primary/30 shadow hover:scale-105 transition-transform"
+      />
+    </div>
+  </header>
+);
+
+export default DashboardHeader;
