@@ -6,7 +6,7 @@ import json
 import os
 import requests
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='frontend/dist', static_url_path='/app')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///remodeling_estimates.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 CORS(app)
@@ -137,6 +137,12 @@ def scripts():
         mimetype='application/javascript'
     )
     return response
+
+# Serve React app
+@app.route('/app/')
+@app.route('/app/<path:path>')
+def serve_react(path='index.html'):
+    return app.send_static_file(path)
 
 @app.route('/api/materials', methods=['GET'])
 def get_materials():
