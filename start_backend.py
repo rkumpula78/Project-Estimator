@@ -21,13 +21,13 @@ def check_dependencies():
         print("pip install -r requirements-backend.txt")
         return False
 
-def initialize_database():
+def setup_database():
     """Initialize the database with sample data"""
     print("Initializing database...")
-    from app import app, db
-    
+    from estimator import create_app, initialize_database, db
+    app = create_app()
     with app.app_context():
-        db.create_all()
+        initialize_database()
         print("✓ Database initialized")
 
 def main():
@@ -40,7 +40,7 @@ def main():
     
     # Initialize database
     try:
-        initialize_database()
+        setup_database()
     except Exception as e:
         print(f"✗ Database initialization failed: {e}")
         sys.exit(1)
@@ -53,7 +53,8 @@ def main():
     
     # Start the Flask app
     try:
-        from app import app
+        from estimator import create_app
+        app = create_app()
         app.run(debug=True, host='0.0.0.0', port=5000)
     except KeyboardInterrupt:
         print("\n\n👋 Server stopped. Goodbye!")
