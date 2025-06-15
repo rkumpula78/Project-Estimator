@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,9 +30,32 @@ interface Project {
 const Projects = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation(); // for query param
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Show modal if ?add=1 is in the URL
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("add") === "1") {
+      setIsModalOpen(true);
+    }
+  }, [location.search]);
+
+  // When modal closes, remove ?add from URL for cleanliness
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    // Remove query param
+    const params = new URLSearchParams(location.search);
+    if (params.has("add")) {
+      params.delete("add");
+      navigate({
+        pathname: location.pathname,
+        search: params.toString(),
+      }, { replace: true });
+    }
+  };
 
   const fetchProjects = async () => {
     try {
@@ -186,7 +209,7 @@ const Projects = () => {
 
       <AddProjectModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleCloseModal}
         onSuccess={() => {
           fetchProjects();
           toast({
