@@ -1,23 +1,198 @@
-
+import { useState, useEffect } from "react";
 import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ui/use-toast";
+import { projectsAPI } from "@/lib/api";
+import { Plus, DollarSign, Calendar, User, MapPin, Loader2 } from "lucide-react";
+import AddProjectModal from "@/components/forms/AddProjectModal";
+
+interface Project {
+  id: number;
+  name: string;
+  client_name: string;
+  client_email: string;
+  client_phone: string;
+  project_type: string;
+  status: string;
+  estimated_total: number;
+  actual_total?: number;
+  estimated_timeline: number;
+  actual_timeline?: number;
+  square_footage?: number;
+  created_date: string;
+  start_date?: string;
+  completion_date?: string;
+}
 
 const Projects = () => {
+  const { toast } = useToast();
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const fetchProjects = async () => {
+    try {
+      setIsLoading(true);
+      const data = await projectsAPI.getAll();
+      setProjects(data);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+      toast({
+        title: "Error",
+        description: "Failed to load projects. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
+
+  const getStatusBadge = (status: string) => {
+    const statusColors: Record<string, string> = {
+      estimated: "bg-gray-100 text-gray-800",
+      approved: "bg-blue-100 text-blue-800",
+      in_progress: "bg-yellow-100 text-yellow-800",
+      completed: "bg-green-100 text-green-800",
+    };
+
+    const statusLabels: Record<string, string> = {
+      estimated: "Estimated",
+      approved: "Approved",
+      in_progress: "In Progress",
+      completed: "Completed",
+    };
+
+    return (
+      <Badge className={statusColors[status] || statusColors.estimated}>
+        {statusLabels[status] || status}
+      </Badge>
+    );
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col w-full">
       <DashboardHeader />
       <main className="relative z-0 w-full flex-1 px-8 pb-8">
-        <div className="max-w-3xl mx-auto py-10">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold">All Projects</h2>
-            <Button variant="default">Add New Project</Button>
+        <div className="max-w-7xl mx-auto py-10">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="text-3xl font-bold">Projects</h2>
+              <p className="text-muted-foreground mt-2">
+                Manage and track all your remodeling projects
+              </p>
+            </div>
+            <Button onClick={() => setIsModalOpen(true)}>
+              <Plus className="w-4 h-4 mr-2" />
+              Add New Project
+            </Button>
           </div>
-          <div className="mt-8 text-muted-foreground">
-            <p>Your detailed list of all active, scheduled, and completed projects will appear here in the next iteration.</p>
-            <p className="mt-2">Drill down, filter, and view project details coming soon!</p>
-          </div>
+
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+          ) : projects.length === 0 ? (
+            <Card>
+              <CardContent className="py-12 text-center">
+                <p className="text-muted-foreground mb-4">
+                  No projects yet. Create your first project to get started!
+                </p>
+                <Button onClick={() => setIsModalOpen(true)}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create First Project
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <Card key={project.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="text-lg">{project.name}</CardTitle>
+                        <CardDescription className="mt-1">
+                          {project.project_type.replace("_", " ").charAt(0).toUpperCase() + 
+                           project.project_type.replace("_", " ").slice(1)}
+                        </CardDescription>
+                      </div>
+                      {getStatusBadge(project.status)}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {project.client_name && (
+                        <div className="flex items-center text-sm">
+                          <User className="w-4 h-4 mr-2 text-muted-foreground" />
+                          <span>{project.client_name}</span>
+                        </div>
+                      )}
+                      
+                      <div className="flex items-center text-sm">
+                        <DollarSign className="w-4 h-4 mr-2 text-muted-foreground" />
+                        <span className="font-semibold">
+                          ${project.estimated_total?.toLocaleString() || "0"}
+                        </span>
+                        {project.actual_total && (
+                          <span className="text-muted-foreground ml-2">
+                            (Actual: ${project.actual_total.toLocaleString()})
+                          </span>
+                        )}
+                      </div>
+
+                      {project.estimated_timeline && (
+                        <div className="flex items-center text-sm">
+                          <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
+                          <span>{project.estimated_timeline} weeks</span>
+                        </div>
+                      )}
+
+                      {project.square_footage && (
+                        <div className="flex items-center text-sm">
+                          <MapPin className="w-4 h-4 mr-2 text-muted-foreground" />
+                          <span>{project.square_footage.toLocaleString()} sq ft</span>
+                        </div>
+                      )}
+
+                      <div className="pt-2 mt-2 border-t">
+                        <p className="text-xs text-muted-foreground">
+                          Created {formatDate(project.created_date)}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </main>
+
+      <AddProjectModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSuccess={() => {
+          fetchProjects();
+          toast({
+            title: "Success!",
+            description: "Project created successfully.",
+          });
+        }}
+      />
     </div>
   );
 };
