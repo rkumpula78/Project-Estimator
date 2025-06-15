@@ -90,5 +90,26 @@ def update_project(project_id):
     if 'completion_date' in data and data['completion_date']:
         project.completion_date = datetime.fromisoformat(data['completion_date'])
     
+    # Handle line items update
+    if 'line_items' in data:
+        # Delete existing line items
+        ProjectLineItem.query.filter_by(project_id=project.id).delete()
+        
+        # Add new line items
+        for item_data in data['line_items']:
+            unit_price = item_data.get('unit_price', item_data.get('price', 0))
+            quantity = item_data.get('quantity', 0)
+            
+            line_item = ProjectLineItem(
+                project_id=project.id,
+                category=item_data.get('category', 'materials'),
+                description=item_data.get('description', ''),
+                quantity=quantity,
+                unit_price=unit_price,
+                total_price=quantity * unit_price,
+                material_id=item_data.get('material_id')
+            )
+            db.session.add(line_item)
+    
     db.session.commit()
     return jsonify(project.to_dict())

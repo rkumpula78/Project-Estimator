@@ -26,23 +26,41 @@ async function apiCall(endpoint: string, options: RequestInit = {}) {
 
 // Project APIs
 export const projectsAPI = {
-  // Get all projects
-  getAll: () => apiCall('/projects'),
-  
-  // Get single project
-  getById: (id: number) => apiCall(`/projects/${id}`),
-  
-  // Create new project
-  create: (project: any) => apiCall('/projects', {
-    method: 'POST',
-    body: JSON.stringify(project),
-  }),
-  
-  // Update project
-  update: (id: number, project: any) => apiCall(`/projects/${id}`, {
-    method: 'PUT',
-    body: JSON.stringify(project),
-  }),
+  getAll: async () => {
+    const response = await fetch(`${API_BASE_URL}/api/projects`);
+    if (!response.ok) throw new Error('Failed to fetch projects');
+    return response.json();
+  },
+
+  getById: async (id: number) => {
+    const response = await fetch(`${API_BASE_URL}/api/projects/${id}`);
+    if (!response.ok) throw new Error('Failed to fetch project');
+    return response.json();
+  },
+
+  create: async (data: any) => {
+    const response = await fetch(`${API_BASE_URL}/api/projects`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error('Failed to create project');
+    return response.json();
+  },
+
+  update: async (id: number, data: any) => {
+    const response = await fetch(`${API_BASE_URL}/api/projects/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error('Failed to update project');
+    return response.json();
+  },
   
   // Get project with full details (photos, tasks, etc)
   getWithDetails: (id: number) => apiCall(`/projects/${id}?include_details=true`),
@@ -65,7 +83,7 @@ export const materialsAPI = {
 
 // Dashboard API
 export const dashboardAPI = {
-  getStats: () => apiCall('/dashboard'),
+  getStats: () => apiCall('/analytics/dashboard'),
   getCostAccuracy: () => apiCall('/analytics/cost-accuracy'),
 };
 

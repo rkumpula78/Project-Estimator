@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import { projectsAPI } from "@/lib/api";
-import { Plus, DollarSign, Calendar, User, MapPin, Loader2 } from "lucide-react";
+import { Plus, DollarSign, Calendar, User, MapPin, Loader2, FolderOpen } from "lucide-react";
 import AddProjectModal from "@/components/forms/AddProjectModal";
 
 interface Project {
@@ -28,6 +29,7 @@ interface Project {
 
 const Projects = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -118,18 +120,18 @@ const Projects = () => {
               </CardContent>
             </Card>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {projects.map((project) => (
-                <Card key={project.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+                <Card 
+                  key={project.id} 
+                  className="hover:shadow-lg transition-shadow cursor-pointer"
+                  onClick={() => navigate(`/projects/${project.id}`)}
+                >
                   <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle className="text-lg">{project.name}</CardTitle>
-                        <CardDescription className="mt-1">
-                          {project.project_type.replace("_", " ").charAt(0).toUpperCase() + 
-                           project.project_type.replace("_", " ").slice(1)}
-                        </CardDescription>
-                      </div>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg font-medium">
+                        {project.name}
+                      </CardTitle>
                       {getStatusBadge(project.status)}
                     </div>
                   </CardHeader>
