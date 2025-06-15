@@ -115,33 +115,17 @@ class PriceHistory(db.Model):
             'supplier': self.supplier
         }
 
-# Static file routes
+# Serve React app
 @app.route('/')
 def index():
-    return render_template_string(open('index.html').read())
+    """Serve the React frontend."""
+    return app.send_static_file('index.html')
 
-@app.route('/styles.css')
-def styles():
-    response = app.response_class(
-        response=open('styles.css').read(),
-        status=200,
-        mimetype='text/css'
-    )
-    return response
-
-@app.route('/script.js')
-def scripts():
-    response = app.response_class(
-        response=open('script.js').read(),
-        status=200,
-        mimetype='application/javascript'
-    )
-    return response
-
-# Serve React app
+# Legacy path to serve React assets
 @app.route('/app/')
 @app.route('/app/<path:path>')
 def serve_react(path='index.html'):
+    """Compatibility route for older URLs."""
     return app.send_static_file(path)
 
 @app.route('/api/materials', methods=['GET'])
