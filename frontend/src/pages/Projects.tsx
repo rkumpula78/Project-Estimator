@@ -1,5 +1,5 @@
+
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import DashboardHeader from "@/components/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { projectsAPI } from "@/lib/api";
 import { Plus, DollarSign, Calendar, User, MapPin, Loader2, FolderOpen } from "lucide-react";
 import AddProjectModal from "@/components/forms/AddProjectModal";
+import { useAddProjectModal } from "@/hooks/useAddProjectModal";
 
 interface Project {
   id: number;
@@ -29,10 +30,11 @@ interface Project {
 
 const Projects = () => {
   const { toast } = useToast();
-  const navigate = useNavigate();
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Use refactored modal hook
+  const { isOpen: isModalOpen, open: openModal, close: closeModal } = useAddProjectModal();
 
   const fetchProjects = async () => {
     try {
@@ -97,7 +99,7 @@ const Projects = () => {
                 Manage and track all your remodeling projects
               </p>
             </div>
-            <Button onClick={() => setIsModalOpen(true)}>
+            <Button onClick={openModal}>
               <Plus className="w-4 h-4 mr-2" />
               Add New Project
             </Button>
@@ -113,7 +115,7 @@ const Projects = () => {
                 <p className="text-muted-foreground mb-4">
                   No projects yet. Create your first project to get started!
                 </p>
-                <Button onClick={() => setIsModalOpen(true)}>
+                <Button onClick={openModal}>
                   <Plus className="w-4 h-4 mr-2" />
                   Create First Project
                 </Button>
@@ -125,7 +127,9 @@ const Projects = () => {
                 <Card 
                   key={project.id} 
                   className="hover:shadow-lg transition-shadow cursor-pointer"
-                  onClick={() => navigate(`/projects/${project.id}`)}
+                  onClick={() => {
+                    window.location.href = `/projects/${project.id}`;
+                  }}
                 >
                   <CardHeader>
                     <div className="flex items-center justify-between">
@@ -186,7 +190,7 @@ const Projects = () => {
 
       <AddProjectModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={closeModal}
         onSuccess={() => {
           fetchProjects();
           toast({
@@ -200,3 +204,5 @@ const Projects = () => {
 };
 
 export default Projects;
+
+// NOTE: This file is getting too long. Please consider further refactoring to maintain code quality.
