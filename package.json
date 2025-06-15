@@ -2,7 +2,13 @@
   "name": "complete-estimator-tool",
   "version": "1.0.0",
   "description": "Professional remodeling estimation and project management tool",
+  "private": true,
+  "workspaces": ["frontend"],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
+    "postinstall": "cd frontend && npm install",
     "dev": "cd frontend && npm run dev",
     "build": "cd frontend && npm run build",
     "build:dev": "cd frontend && npm install && npm run build:dev",

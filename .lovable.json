@@ -1,0 +1,5 @@
+{
+  "root": "frontend",
+  "packageManager": "npm",
+  "framework": "react-vite"
+} 

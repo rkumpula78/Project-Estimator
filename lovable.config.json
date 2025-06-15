@@ -1,0 +1,6 @@
+{
+  "projectRoot": "frontend",
+  "buildCommand": "npm run build:dev",
+  "installCommand": "cd frontend && npm install",
+  "outputDirectory": "frontend/dist"
+} 
