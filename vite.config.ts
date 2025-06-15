@@ -8,4 +8,7 @@ export default defineConfig({
     outDir: resolve(__dirname, 'frontend/dist'),
     emptyOutDir: true,
   },
+  server: {
+    port: 8080
+  }
 }) 
