@@ -1,6 +1,7 @@
 
 import { CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { exportProjectsCSV } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
 
 const DashboardHeader = () => {
@@ -14,7 +15,7 @@ const DashboardHeader = () => {
         <span className="ml-4 hidden md:inline-flex text-muted-foreground">AI Analytics Dashboard</span>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="outline">Export Report</Button>
+        <Button variant="outline" onClick={exportProjectsCSV}>Export Report</Button>
         <Button
           variant="default"
           onClick={() => navigate("/projects?add=1")}

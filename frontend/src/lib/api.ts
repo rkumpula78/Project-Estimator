@@ -61,9 +61,45 @@ export const projectsAPI = {
     if (!response.ok) throw new Error('Failed to update project');
     return response.json();
   },
-  
+
+  delete: async (id: number) => {
+    const response = await fetch(`${API_BASE_URL}/api/projects/${id}`, {
+      method: 'DELETE',
+    });
+    if (!response.ok) throw new Error('Failed to delete project');
+    return response.json();
+  },
+
   // Get project with full details (photos, tasks, etc)
   getWithDetails: (id: number) => apiCall(`/projects/${id}?include_details=true`),
+};
+
+// Export helper - download CSV of all projects
+export const exportProjectsCSV = async () => {
+  const projects = await projectsAPI.getAll();
+  if (!projects.length) return;
+
+  const headers = Object.keys(projects[0]);
+  const lines = [headers.join(',')];
+  for (const proj of projects) {
+    const row = headers
+      .map((h) => {
+        const value = proj[h] ?? '';
+        return `"${String(value).replace(/"/g, '""')}"`;
+      })
+      .join(',');
+    lines.push(row);
+  }
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'projects.csv';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 };
 
 // Materials API

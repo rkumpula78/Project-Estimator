@@ -113,3 +113,11 @@ def update_project(project_id):
     
     db.session.commit()
     return jsonify(project.to_dict())
+
+@projects_bp.route('/projects/<int:project_id>', methods=['DELETE'])
+def delete_project(project_id):
+    """Delete a project and all related line items"""
+    project = Project.query.get_or_404(project_id)
+    db.session.delete(project)
+    db.session.commit()
+    return jsonify({'message': 'Project deleted'})

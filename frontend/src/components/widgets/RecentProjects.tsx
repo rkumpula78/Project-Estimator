@@ -2,6 +2,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CalendarCheck, FileText } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 /** Exported so it can be used in pages and other widgets */
 export interface RecentProject {
@@ -15,6 +16,7 @@ export interface RecentProject {
 }
 
 export function RecentProjects({ projects }: { projects: RecentProject[] }) {
+  const navigate = useNavigate();
   return (
     <Card className="w-full shadow-xl animate-fade-in">
       <CardHeader>
@@ -52,10 +54,18 @@ export function RecentProjects({ projects }: { projects: RecentProject[] }) {
                   <td className="py-2 px-2">{p.profitMargin}</td>
                   <td className="py-2 px-2">{p.startDate}</td>
                   <td className="py-2 px-2 flex gap-1">
-                    <Button size="icon" variant="outline">
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      onClick={() => navigate(`/projects/${p.id}`)}
+                    >
                       <CalendarCheck size={18} />
                     </Button>
-                    <Button size="icon" variant="outline">
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      onClick={() => navigate(`/projects/${p.id}`)}
+                    >
                       <FileText size={18} />
                     </Button>
                   </td>
