@@ -15,6 +15,8 @@ const DashboardHeader = () => {
         <span className="ml-4 hidden md:inline-flex text-muted-foreground">AI Analytics Dashboard</span>
       </div>
       <div className="flex items-center gap-2">
+        <Button variant="outline" onClick={() => navigate("/")}>Dashboard</Button>
+        <Button variant="outline" onClick={() => navigate("/projects")}>Projects</Button>
         <Button variant="outline" onClick={exportProjectsCSV}>Export Report</Button>
         <Button
           variant="default"
