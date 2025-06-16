@@ -122,6 +122,24 @@ export default function ProjectDetail() {
     setEditLineItems(project?.line_items || []);
   };
 
+  const handleDelete = async () => {
+    if (!project) return;
+    const confirmed = window.confirm('Delete this project?');
+    if (!confirmed) return;
+    try {
+      await projectsAPI.delete(project.id);
+      toast({ title: 'Project deleted' });
+      navigate('/projects');
+    } catch (error) {
+      console.error('Error deleting project:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to delete project.',
+        variant: 'destructive',
+      });
+    }
+  };
+
   const handleAddLineItem = () => {
     setEditLineItems([
       ...editLineItems,
@@ -244,6 +262,10 @@ export default function ProjectDetail() {
                   Edit Project
                 </Button>
               )}
+              <Button variant="destructive" onClick={handleDelete}>
+                <Trash2 className="w-4 h-4 mr-2" />
+                Delete Project
+              </Button>
             </div>
           </div>
 
