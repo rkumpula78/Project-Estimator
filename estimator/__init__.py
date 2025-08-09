@@ -1,7 +1,7 @@
 from flask import Flask, render_template_string
 from flask_cors import CORS
 from .models import db, Material
-from .routes import materials_bp, projects_bp, n8n_bp, analytics_bp
+from .routes import materials_bp, projects_bp, n8n_bp, analytics_bp, media_bp, tasks_bp, crew_bp
 import os
 
 
@@ -25,6 +25,9 @@ def create_app():
     app.register_blueprint(materials_bp, url_prefix='/api')
     app.register_blueprint(n8n_bp, url_prefix='/api/n8n')
     app.register_blueprint(analytics_bp, url_prefix='/api/analytics')
+    app.register_blueprint(media_bp, url_prefix='/api')
+    app.register_blueprint(tasks_bp, url_prefix='/api')
+    app.register_blueprint(crew_bp, url_prefix='/api')
     
     # Serve React app
     @app.route('/')

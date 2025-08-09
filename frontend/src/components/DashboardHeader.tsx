@@ -17,6 +17,7 @@ const DashboardHeader = () => {
       <div className="flex items-center gap-2">
         <Button variant="outline" onClick={() => navigate("/")}>Dashboard</Button>
         <Button variant="outline" onClick={() => navigate("/projects")}>Projects</Button>
+        <Button variant="outline" onClick={() => navigate("/crew")}>Crew</Button>
         <Button variant="outline" onClick={exportProjectsCSV}>Export Report</Button>
         <Button
           variant="default"

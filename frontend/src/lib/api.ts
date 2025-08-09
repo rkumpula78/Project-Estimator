@@ -121,6 +121,8 @@ export const materialsAPI = {
 export const dashboardAPI = {
   getStats: () => apiCall('/analytics/dashboard'),
   getCostAccuracy: () => apiCall('/analytics/cost-accuracy'),
+  getProfitabilityByType: () => apiCall('/analytics/profitability_by_type'),
+  getMaterialCostTrends: () => apiCall('/analytics/material_cost_trends'),
 };
 
 // Workflow Management APIs
