@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import DashboardHeader from "@/components/DashboardHeader";
+import { PhotoGallery } from "@/components/PhotoGallery";
+import { DocumentList } from "@/components/DocumentList";
+import { TaskList } from "@/components/TaskList";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -273,6 +276,9 @@ export default function ProjectDetail() {
             <TabsList>
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="line-items">Line Items</TabsTrigger>
+              <TabsTrigger value="photos">Photos</TabsTrigger>
+              <TabsTrigger value="documents">Documents</TabsTrigger>
+              <TabsTrigger value="tasks">Tasks</TabsTrigger>
               <TabsTrigger value="notes">Notes</TabsTrigger>
             </TabsList>
 
@@ -516,6 +522,18 @@ export default function ProjectDetail() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="photos">
+              <PhotoGallery projectId={project.id} />
+            </TabsContent>
+
+            <TabsContent value="documents">
+              <DocumentList projectId={project.id} />
+            </TabsContent>
+
+            <TabsContent value="tasks">
+              <TaskList projectId={project.id} />
             </TabsContent>
 
             <TabsContent value="notes" className="space-y-6">
