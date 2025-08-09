@@ -128,30 +128,58 @@ export const dashboardAPI = {
 // Workflow Management APIs
 export const workflowAPI = {
   // Photos
-  uploadPhoto: async (projectId: number, file: File, metadata: any) => {
+  getProjectPhotos: (projectId: number) => apiCall(`/projects/${projectId}/photos`),
+
+  uploadPhoto: async (projectId: number, file: File) => {
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('project_id', projectId.toString());
-    formData.append('metadata', JSON.stringify(metadata));
     
-    return apiCall('/photos', {
+    const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/photos`, {
       method: 'POST',
-      headers: {}, // Let browser set Content-Type for FormData
       body: formData,
     });
+    if (!response.ok) throw new Error('Failed to upload photo');
+    return response.json();
   },
-  
-  getProjectPhotos: (projectId: number) => apiCall(`/projects/${projectId}/photos`),
-  
+
+  deletePhoto: (photoId: number) => apiCall(`/photos/${photoId}`, {
+    method: 'DELETE',
+  }),
+
+  // Documents
+  getProjectDocuments: (projectId: number) => apiCall(`/projects/${projectId}/documents`),
+
+  uploadDocument: async (projectId: number, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/documents`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!response.ok) throw new Error('Failed to upload document');
+    return response.json();
+  },
+
+  deleteDocument: (documentId: number) => apiCall(`/documents/${documentId}`, {
+    method: 'DELETE',
+  }),
+
   // Tasks
-  createTask: (task: any) => apiCall('/tasks', {
+  getProjectTasks: (projectId: number) => apiCall(`/projects/${projectId}/tasks`),
+
+  createTask: (projectId: number, task: any) => apiCall(`/projects/${projectId}/tasks`, {
     method: 'POST',
     body: JSON.stringify(task),
   }),
-  
-  updateTaskStatus: (taskId: number, status: string) => apiCall(`/tasks/${taskId}/status`, {
+
+  updateTask: (taskId: number, task: any) => apiCall(`/tasks/${taskId}`, {
     method: 'PUT',
-    body: JSON.stringify({ status }),
+    body: JSON.stringify(task),
+  }),
+
+  deleteTask: (taskId: number) => apiCall(`/tasks/${taskId}`, {
+    method: 'DELETE',
   }),
   
   // Crew Management
@@ -160,6 +188,15 @@ export const workflowAPI = {
   createCrewMember: (member: any) => apiCall('/crew', {
     method: 'POST',
     body: JSON.stringify(member),
+  }),
+
+  updateCrewMember: (memberId: number, member: any) => apiCall(`/crew/${memberId}`, {
+    method: 'PUT',
+    body: JSON.stringify(member),
+  }),
+
+  deleteCrewMember: (memberId: number) => apiCall(`/crew/${memberId}`, {
+    method: 'DELETE',
   }),
   
   // Schedules

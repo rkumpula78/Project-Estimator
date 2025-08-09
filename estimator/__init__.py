@@ -10,6 +10,10 @@ def create_app():
                 static_folder='../frontend/dist',
                 static_url_path='')
     
+    # Create upload directories
+    os.makedirs(os.path.join('uploads', 'photos'), exist_ok=True)
+    os.makedirs(os.path.join('uploads', 'documents'), exist_ok=True)
+
     # Configuration
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///remodeling_estimates.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False

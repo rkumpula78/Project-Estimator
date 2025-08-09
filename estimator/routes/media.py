@@ -14,11 +14,6 @@ def allowed_file(filename):
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
-@media_bp.before_app_first_request
-def setup_upload_folders():
-    os.makedirs(os.path.join(UPLOAD_FOLDER, 'photos'), exist_ok=True)
-    os.makedirs(os.path.join(UPLOAD_FOLDER, 'documents'), exist_ok=True)
-
 @media_bp.route('/projects/<int:project_id>/photos', methods=['POST'])
 def upload_photo(project_id):
     if 'file' not in request.files:
